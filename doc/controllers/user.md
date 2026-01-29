@@ -15,7 +15,7 @@ user_controller = client.user
 * [Get Custom Feature Flags for a User](../../doc/controllers/user.md#get-custom-feature-flags-for-a-user)
 * [Get Summary of a User S Account](../../doc/controllers/user.md#get-summary-of-a-user-s-account)
 * [Get Active Orders for a User](../../doc/controllers/user.md#get-active-orders-for-a-user)
-* [Get User S Region and Fleet-Api Base URL](../../doc/controllers/user.md#get-user-s-region-and-fleet-api-base-url)
+* [Get User S Region and Fleet Api Base Url](../../doc/controllers/user.md#get-user-s-region-and-fleet-api-base-url)
 
 
 # Get Custom Feature Flags for a User
@@ -23,6 +23,12 @@ user_controller = client.user
 ```python
 def get_custom_feature_flags_for_a_user(self)
 ```
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -46,6 +52,12 @@ elif result.is_error():
 def get_summary_of_a_user_s_account(self)
 ```
 
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
+
 ## Response Type
 
 This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `body` property of this instance returns the response data which is of type [`MeResponse`](../../doc/models/me-response.md).
@@ -68,6 +80,12 @@ elif result.is_error():
 def get_active_orders_for_a_user(self)
 ```
 
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
+
 ## Response Type
 
 This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `body` property of this instance returns the response data which is of type [`OrdersResponse`](../../doc/models/orders-response.md).
@@ -84,11 +102,17 @@ elif result.is_error():
 ```
 
 
-# Get User S Region and Fleet-Api Base URL
+# Get User S Region and Fleet Api Base Url
 
 ```python
 def get_user_s_region_and_fleet_api_base_url(self)
 ```
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 

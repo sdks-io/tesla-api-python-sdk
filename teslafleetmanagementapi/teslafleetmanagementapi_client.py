@@ -24,14 +24,17 @@ from teslafleetmanagementapi.controllers.charging_controller import (
 from teslafleetmanagementapi.controllers.energy_controller import (
     EnergyController,
 )
-from teslafleetmanagementapi.controllers.oauth_authorization_controller import (
-    OauthAuthorizationController,
+from teslafleetmanagementapi.controllers.o_auth_authorization_controller import (
+    OAuthAuthorizationController,
 )
 from teslafleetmanagementapi.controllers.partner_controller import (
     PartnerController,
 )
 from teslafleetmanagementapi.controllers.user_controller import (
     UserController,
+)
+from teslafleetmanagementapi.controllers.vehicle_commands_controller import (
+    VehicleCommandsController,
 )
 from teslafleetmanagementapi.controllers.vehicles_controller import (
     VehiclesController,
@@ -73,9 +76,14 @@ class TeslafleetmanagementapiClient(object):
         return VehiclesController(self.global_configuration)
 
     @LazyProperty
-    def oauth_authorization(self):
-        """Provide access to the OauthAuthorizationController endpoints."""
-        return OauthAuthorizationController(self.global_configuration)
+    def vehicle_commands(self):
+        """Provide access to the VehicleCommandsController endpoints."""
+        return VehicleCommandsController(self.global_configuration)
+
+    @LazyProperty
+    def o_auth_authorization(self):
+        """Provide access to the OAuthAuthorizationController endpoints."""
+        return OAuthAuthorizationController(self.global_configuration)
 
     @property
     def oauth_2(self):

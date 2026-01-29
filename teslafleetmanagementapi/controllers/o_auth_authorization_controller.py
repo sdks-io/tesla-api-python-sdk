@@ -17,23 +17,23 @@ from teslafleetmanagementapi.configuration import (
 from teslafleetmanagementapi.controllers.base_controller import (
     BaseController,
 )
-from teslafleetmanagementapi.exceptions.oauth_provider_exception import (
-    OauthProviderException,
+from teslafleetmanagementapi.exceptions.o_auth_provider_exception import (
+    OAuthProviderException,
 )
 from teslafleetmanagementapi.http.http_method_enum import (
     HttpMethodEnum,
 )
-from teslafleetmanagementapi.models.oauth_token import (
-    OauthToken,
+from teslafleetmanagementapi.models.o_auth_token import (
+    OAuthToken,
 )
 
 
-class OauthAuthorizationController(BaseController):
+class OAuthAuthorizationController(BaseController):
     """A Controller to access Endpoints in the teslafleetmanagementapi API."""
 
     def __init__(self, config):
-        """Initialize OauthAuthorizationController object."""
-        super(OauthAuthorizationController, self).__init__(config)
+        """Initialize OAuthAuthorizationController object."""
+        super(OAuthAuthorizationController, self).__init__(config)
 
     def request_token_oauth_2(self,
                               authorization,
@@ -90,14 +90,14 @@ class OauthAuthorizationController(BaseController):
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
-            .deserialize_into(OauthToken.from_dictionary)
+            .deserialize_into(OAuthToken.from_dictionary)
             .is_api_response(True)
             .local_error("400",
                 "OAuth 2 provider returned an error.",
-                OauthProviderException)
+                OAuthProviderException)
             .local_error("401",
                 "OAuth 2 provider says client authentication failed.",
-                OauthProviderException),
+                OAuthProviderException),
         ).execute()
 
     def refresh_token_oauth_2(self,
@@ -154,12 +154,12 @@ class OauthAuthorizationController(BaseController):
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
-            .deserialize_into(OauthToken.from_dictionary)
+            .deserialize_into(OAuthToken.from_dictionary)
             .is_api_response(True)
             .local_error("400",
                 "OAuth 2 provider returned an error.",
-                OauthProviderException)
+                OAuthProviderException)
             .local_error("401",
                 "OAuth 2 provider says client authentication failed.",
-                OauthProviderException),
+                OAuthProviderException),
         ).execute()

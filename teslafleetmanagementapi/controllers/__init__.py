@@ -4,8 +4,9 @@ __all__ = [
     "base_controller",
     "charging_controller",
     "energy_controller",
-    "oauth_authorization_controller",
+    "o_auth_authorization_controller",
     "partner_controller",
     "user_controller",
+    "vehicle_commands_controller",
     "vehicles_controller",
 ]

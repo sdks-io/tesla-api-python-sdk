@@ -12,9 +12,9 @@ from teslafleetmanagementapi.exceptions.api_exception import (
 )
 
 
-class OauthProviderException(ApiException):
+class OAuthProviderException(ApiException):
     def __init__(self, reason, response):
-        """Initialize OauthProviderException object.
+        """Initialize OAuthProviderException object.
 
         Args:
             reason (string): The reason (or error message) for the Exception
@@ -22,7 +22,7 @@ class OauthProviderException(ApiException):
             response (HttpResponse): The HttpResponse of the API call.
 
         """
-        super(OauthProviderException, self).__init__(reason, response)
+        super(OAuthProviderException, self).__init__(reason, response)
         dictionary = APIHelper.json_deserialize(self.response.text)
         if isinstance(dictionary, dict):
             self.unbox(dictionary)

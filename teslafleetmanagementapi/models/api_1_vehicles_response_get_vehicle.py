@@ -13,7 +13,7 @@ from teslafleetmanagementapi.models.vehicle_base import (
 
 
 class Api1VehiclesResponseGetVehicle(object):
-    """Implementation of the 'Api 1 Vehicles Response_Get vehicle' model.
+    """Implementation of the 'Api 1 Vehicles Response_getVehicle' model.
 
     Attributes:
         response (VehicleBase): The model property of type VehicleBase.

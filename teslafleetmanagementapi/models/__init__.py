@@ -1,6 +1,10 @@
 # ruff: noqa: D104 | Missing docstring in public package
 # ruff: noqa: RUF022 | `__all__` is not sorted
 __all__ = [
+    "actuate_trunk_request",
+    "add_charge_schedule_request",
+    "add_precondition_schedule_request",
+    "adjust_volume_request",
     "api_1_dx_vehicles_options_response",
     "api_1_dx_warranty_details_response",
     "api_1_vehicles_mobile_enabled_response",
@@ -26,6 +30,8 @@ __all__ = [
     "charging_session",
     "charging_sessions_data",
     "charging_sessions_response",
+    "command_response",
+    "command_result",
     "default_real_mode",
     "driver",
     "drivers_response",
@@ -36,6 +42,7 @@ __all__ = [
     "fleet_telemetry_errors_response",
     "fleet_telemetry_jws_request",
     "generic_update_response",
+    "guest_mode_request",
     "kind",
     "kind_get_wall_connector_charging_history",
     "live_status_response",
@@ -43,8 +50,9 @@ __all__ = [
     "location_1",
     "me_response",
     "mobile_enabled",
-    "oauth_provider_error",
-    "oauth_token",
+    "o_auth_provider_error",
+    "o_auth_scope_oauth_2",
+    "o_auth_token",
     "off_grid_vehicle_charging_reserve_request",
     "operation_request",
     "orders_response",
@@ -82,4 +90,5 @@ __all__ = [
     "vehicle_base",
     "vehicle_option",
     "warranty_item",
+    "which_trunk",
 ]

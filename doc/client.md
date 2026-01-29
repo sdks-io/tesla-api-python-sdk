@@ -32,6 +32,7 @@ from teslafleetmanagementapi.http.auth.oauth_2 import Oauth2Credentials
 from teslafleetmanagementapi.logging.configuration.api_logging_configuration import LoggingConfiguration
 from teslafleetmanagementapi.logging.configuration.api_logging_configuration import RequestLoggingConfiguration
 from teslafleetmanagementapi.logging.configuration.api_logging_configuration import ResponseLoggingConfiguration
+from teslafleetmanagementapi.models.o_auth_scope_oauth_2 import OAuthScopeOauth2
 from teslafleetmanagementapi.teslafleetmanagementapi_client import TeslafleetmanagementapiClient
 
 client = TeslafleetmanagementapiClient(
@@ -39,9 +40,13 @@ client = TeslafleetmanagementapiClient(
         access_token='AccessToken'
     ),
     oauth_2_credentials=Oauth2Credentials(
-        oauth_client_id='OAuthClientId',
-        oauth_client_secret='OAuthClientSecret',
-        oauth_redirect_uri='OAuthRedirectUri'
+        o_auth_client_id='OAuthClientId',
+        o_auth_client_secret='OAuthClientSecret',
+        o_auth_redirect_uri='OAuthRedirectUri',
+        o_auth_scopes=[
+            OAuthScopeOauth2.OPENID,
+            OAuthScopeOauth2.OFFLINE_ACCESS
+        ]
     ),
     environment=Environment.PRODUCTION,
     logging_configuration=LoggingConfiguration(
@@ -80,5 +85,6 @@ The gateway for the SDK. This class acts as a factory for the Controllers and al
 | partner | Gets PartnerController |
 | user | Gets UserController |
 | vehicles | Gets VehiclesController |
-| oauth_authorization | Gets OauthAuthorizationController |
+| vehicle_commands | Gets VehicleCommandsController |
+| o_auth_authorization | Gets OAuthAuthorizationController |
 

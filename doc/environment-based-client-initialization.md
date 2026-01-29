@@ -33,9 +33,10 @@ Values provided through arguments take precedence over those defined in environm
 ENVIRONMENT=production
 
 BEARER_AUTH_ACCESS_TOKEN=ExampleAccessToken
-OAUTH_2_OAUTH_CLIENT_ID=ExampleOauthClientId
-OAUTH_2_OAUTH_CLIENT_SECRET=ExampleOauthClientSecret
-OAUTH_2_OAUTH_REDIRECT_URI=ExampleOauthRedirectUri
+OAUTH_2_O_AUTH_CLIENT_ID=ExampleOAuthClientId
+OAUTH_2_O_AUTH_CLIENT_SECRET=ExampleOAuthClientSecret
+OAUTH_2_O_AUTH_REDIRECT_URI=ExampleOAuthRedirectUri
+OAUTH_2_O_AUTH_SCOPES=ExampleOAuthScopes
 
 TIMEOUT=60
 MAX_RETRIES=3

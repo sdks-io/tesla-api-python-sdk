@@ -18,9 +18,9 @@ energy_controller = client.energy
 * [Get Live Site Status](../../doc/controllers/energy.md#get-live-site-status)
 * [Set Site Mode Autonomous or Self Consumption](../../doc/controllers/energy.md#set-site-mode-autonomous-or-self-consumption)
 * [Allow Disallow Charging From the Grid and Exporting Energy to the Grid](../../doc/controllers/energy.md#allow-disallow-charging-from-the-grid-and-exporting-energy-to-the-grid)
-* [Adjust Site S Off-Grid Vehicle Charging Reserve](../../doc/controllers/energy.md#adjust-site-s-off-grid-vehicle-charging-reserve)
+* [Adjust Site S Off Grid Vehicle Charging Reserve](../../doc/controllers/energy.md#adjust-site-s-off-grid-vehicle-charging-reserve)
 * [Update Storm Watch Participation](../../doc/controllers/energy.md#update-storm-watch-participation)
-* [Update Time-of-Use TOU Settings](../../doc/controllers/energy.md#update-time-of-use-tou-settings)
+* [Update Time of Use Tou Settings](../../doc/controllers/energy.md#update-time-of-use-tou-settings)
 * [Get User Products Vehicles Energy Sites](../../doc/controllers/energy.md#get-user-products-vehicles-energy-sites)
 * [Get Site Information Assets Settings Features](../../doc/controllers/energy.md#get-site-information-assets-settings-features)
 
@@ -39,6 +39,12 @@ def adjust_site_s_backup_reserve(self,
 |  --- | --- | --- | --- |
 | `energy_site_id` | `str` | Template, Required | - |
 | `body` | [`BackupRequest`](../../doc/models/backup-request.md) | Body, Required | - |
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -87,6 +93,12 @@ def get_backup_or_energy_history(self,
 | `end_date` | `datetime` | Query, Required | - |
 | `period` | `str` | Query, Optional | - |
 | `time_zone` | `str` | Query, Optional | - |
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -138,6 +150,12 @@ def get_wall_connector_charging_history(self,
 | `end_date` | `datetime` | Query, Required | - |
 | `time_zone` | `str` | Query, Optional | - |
 
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
+
 ## Response Type
 
 This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `body` property of this instance returns the response data which is of type [`ChargeHistoryResponse`](../../doc/models/charge-history-response.md).
@@ -180,6 +198,12 @@ def get_live_site_status(self,
 |  --- | --- | --- | --- |
 | `energy_site_id` | `str` | Template, Required | - |
 
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
+
 ## Response Type
 
 This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `body` property of this instance returns the response data which is of type [`LiveStatusResponse`](../../doc/models/live-status-response.md).
@@ -212,6 +236,12 @@ def set_site_mode_autonomous_or_self_consumption(self,
 |  --- | --- | --- | --- |
 | `energy_site_id` | `str` | Template, Required | - |
 | `body` | [`OperationRequest`](../../doc/models/operation-request.md) | Body, Required | - |
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -253,6 +283,12 @@ def allow_disallow_charging_from_the_grid_and_exporting_energy_to_the_grid(self,
 | `energy_site_id` | `str` | Template, Required | - |
 | `body` | `Any` | Body, Optional | - |
 
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
+
 ## Response Type
 
 This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `body` property of this instance returns the response data which is of type [`GenericUpdateResponse`](../../doc/models/generic-update-response.md).
@@ -271,7 +307,7 @@ elif result.is_error():
 ```
 
 
-# Adjust Site S Off-Grid Vehicle Charging Reserve
+# Adjust Site S Off Grid Vehicle Charging Reserve
 
 ```python
 def adjust_site_s_off_grid_vehicle_charging_reserve(self,
@@ -285,6 +321,12 @@ def adjust_site_s_off_grid_vehicle_charging_reserve(self,
 |  --- | --- | --- | --- |
 | `energy_site_id` | `str` | Template, Required | - |
 | `body` | [`OffGridVehicleChargingReserveRequest`](../../doc/models/off-grid-vehicle-charging-reserve-request.md) | Body, Required | - |
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -326,6 +368,12 @@ def update_storm_watch_participation(self,
 | `energy_site_id` | `str` | Template, Required | - |
 | `body` | [`StormModeRequest`](../../doc/models/storm-mode-request.md) | Body, Required | - |
 
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
+
 ## Response Type
 
 This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `body` property of this instance returns the response data which is of type [`GenericUpdateResponse`](../../doc/models/generic-update-response.md).
@@ -351,7 +399,7 @@ elif result.is_error():
 ```
 
 
-# Update Time-of-Use TOU Settings
+# Update Time of Use Tou Settings
 
 ```python
 def update_time_of_use_tou_settings(self,
@@ -365,6 +413,12 @@ def update_time_of_use_tou_settings(self,
 |  --- | --- | --- | --- |
 | `energy_site_id` | `str` | Template, Required | - |
 | `body` | [`TimeOfUseSettingsRequest`](../../doc/models/time-of-use-settings-request.md) | Body, Required | - |
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -397,6 +451,12 @@ elif result.is_error():
 def get_user_products_vehicles_energy_sites(self)
 ```
 
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
+
 ## Response Type
 
 This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `body` property of this instance returns the response data which is of type [`ProductsResponse`](../../doc/models/products-response.md).
@@ -425,6 +485,12 @@ def get_site_information_assets_settings_features(self,
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `energy_site_id` | `str` | Template, Required | - |
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 

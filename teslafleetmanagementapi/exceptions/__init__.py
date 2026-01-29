@@ -2,5 +2,5 @@
 # ruff: noqa: RUF022 | `__all__` is not sorted
 __all__ = [
     "api_exception",
-    "oauth_provider_exception",
+    "o_auth_provider_exception",
 ]

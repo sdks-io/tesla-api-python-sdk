@@ -9,7 +9,7 @@ from teslafleetmanagementapi.api_helper import (
 )
 
 
-class OauthToken(object):
+class OAuthToken(object):
     """Implementation of the 'OAuthToken' model.
 
     OAuth 2 Authorization endpoint response
@@ -50,7 +50,7 @@ class OauthToken(object):
         scope=APIHelper.SKIP,
         expiry=APIHelper.SKIP,
         refresh_token=APIHelper.SKIP):
-        """Initialize a OauthToken instance."""
+        """Initialize a OAuthToken instance."""
         # Initialize members of the class
         self.access_token = access_token
         self.token_type = token_type

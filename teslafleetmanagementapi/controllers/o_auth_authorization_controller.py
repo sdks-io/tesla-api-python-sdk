@@ -35,11 +35,11 @@ class OAuthAuthorizationController(BaseController):
         """Initialize OAuthAuthorizationController object."""
         super(OAuthAuthorizationController, self).__init__(config)
 
-    def request_token_oauth_2(self,
-                              authorization,
-                              code,
-                              redirect_uri,
-                              _optional_form_parameters=None):
+    def request_token_thirdpartytoken(self,
+                                      authorization,
+                                      code,
+                                      redirect_uri,
+                                      _optional_form_parameters=None):
         """Perform a POST request to /token.
 
         Create a new OAuth 2 token.
@@ -100,11 +100,11 @@ class OAuthAuthorizationController(BaseController):
                 OAuthProviderException),
         ).execute()
 
-    def refresh_token_oauth_2(self,
-                              authorization,
-                              refresh_token,
-                              scope=None,
-                              _optional_form_parameters=None):
+    def refresh_token_thirdpartytoken(self,
+                                      authorization,
+                                      refresh_token,
+                                      scope=None,
+                                      _optional_form_parameters=None):
         """Perform a POST request to /token.
 
         Obtain a new access token using a refresh token

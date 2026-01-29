@@ -3,7 +3,7 @@
 
 
 
-Documentation for accessing and setting credentials for oauth2.
+Documentation for accessing and setting credentials for thirdpartytoken.
 
 ## Auth Credentials
 
@@ -13,11 +13,11 @@ Documentation for accessing and setting credentials for oauth2.
 | OAuthClientSecret | `str` | OAuth 2 Client Secret | `o_auth_client_secret` |
 | OAuthRedirectUri | `str` | OAuth 2 Redirection endpoint or Callback Uri | `o_auth_redirect_uri` |
 | OAuthToken | `OAuthToken` | Object for storing information about the OAuth token | `o_auth_token` |
-| OAuthScopes | `List[OAuthScopeOauth2]` | List of scopes that apply to the OAuth token | `o_auth_scopes` |
+| OAuthScopes | `List[OAuthScopeThirdpartytoken]` | List of scopes that apply to the OAuth token | `o_auth_scopes` |
 
 
 
-**Note:** Auth credentials can be set using `Oauth2Credentials` object, passed in as named parameter `oauth_2_credentials` in the client initialization.
+**Note:** Auth credentials can be set using `ThirdpartytokenCredentials` object, passed in as named parameter `thirdpartytoken_credentials` in the client initialization.
 
 ## Usage Example
 
@@ -26,18 +26,18 @@ Documentation for accessing and setting credentials for oauth2.
 You must initialize the client with *OAuth 2.0 Authorization Code Grant* credentials as shown in the following code snippet.
 
 ```python
-from teslafleetmanagementapi.http.auth.oauth_2 import Oauth2Credentials
-from teslafleetmanagementapi.models.o_auth_scope_oauth_2 import OAuthScopeOauth2
+from teslafleetmanagementapi.http.auth.thirdpartytoken import ThirdpartytokenCredentials
+from teslafleetmanagementapi.models.o_auth_scope_thirdpartytoken import OAuthScopeThirdpartytoken
 from teslafleetmanagementapi.teslafleetmanagementapi_client import TeslafleetmanagementapiClient
 
 client = TeslafleetmanagementapiClient(
-    oauth_2_credentials=Oauth2Credentials(
+    thirdpartytoken_credentials=ThirdpartytokenCredentials(
         o_auth_client_id='OAuthClientId',
         o_auth_client_secret='OAuthClientSecret',
         o_auth_redirect_uri='OAuthRedirectUri',
         o_auth_scopes=[
-            OAuthScopeOauth2.OPENID,
-            OAuthScopeOauth2.OFFLINE_ACCESS
+            OAuthScopeThirdpartytoken.OPENID,
+            OAuthScopeThirdpartytoken.OFFLINE_ACCESS
         ]
     )
 )
@@ -52,7 +52,7 @@ Your application must obtain user authorization before it can execute an endpoin
 To obtain user's consent, you must redirect the user to the authorization page.The `get_authorization_url()` method creates the URL to the authorization page. You must have initialized the client with scopes for which you need permission to access.
 
 ```python
-auth_url = client.oauth_2.get_authorization_url()
+auth_url = client.thirdpartytoken.get_authorization_url()
 ```
 
 ### 3\. Handle the OAuth server response
@@ -77,9 +77,9 @@ After the server receives the code, it can exchange this for an *access token*. 
 
 ```python
 try:
-    token = client.oauth_2.fetch_token('code')
-    oauth_2_credentials = client.config.oauth_2_credentials.clone_with(o_auth_token=token)
-    config = client.config.clone_with(oauth_2_credentials=oauth_2_credentials)
+    token = client.thirdpartytoken.fetch_token('code')
+    thirdpartytoken_credentials = client.config.thirdpartytoken_credentials.clone_with(o_auth_token=token)
+    config = client.config.clone_with(thirdpartytoken_credentials=thirdpartytoken_credentials)
     client = TeslafleetmanagementapiClient(config=config)
 except OAuthProviderException as ex:
     # handle exception
@@ -91,7 +91,7 @@ except ApiException as ex:
 
 ### Scopes
 
-Scopes enable your application to only request access to the resources it needs while enabling users to control the amount of access they grant to your application. Available scopes are defined in the [`OAuthScopeOauth2`](../../doc/models/o-auth-scope-oauth-2.md) enumeration.
+Scopes enable your application to only request access to the resources it needs while enabling users to control the amount of access they grant to your application. Available scopes are defined in the [`OAuthScopeThirdpartytoken`](../../doc/models/o-auth-scope-thirdpartytoken.md) enumeration.
 
 | Scope Name | Description |
 |  --- | --- |
@@ -112,11 +112,11 @@ Scopes enable your application to only request access to the resources it needs 
 An access token may expire after sometime. To extend its lifetime, you must refresh the token.
 
 ```python
-if client.oauth_2.is_token_expired():
+if client.thirdpartytoken.is_token_expired():
     try:
-        token = client.oauth_2.refresh_token()
-        oauth_2_credentials = client.config.oauth_2_credentials.clone_with(o_auth_token=token)
-        config = client.config.clone_with(oauth_2_credentials=oauth_2_credentials)
+        token = client.thirdpartytoken.refresh_token()
+        thirdpartytoken_credentials = client.config.thirdpartytoken_credentials.clone_with(o_auth_token=token)
+        config = client.config.clone_with(thirdpartytoken_credentials=thirdpartytoken_credentials)
         client = TeslafleetmanagementapiClient(config=config)
     except OAuthProviderException as ex:
        # handle exception
@@ -131,7 +131,7 @@ It is recommended that you store the access token for reuse.
 
 ```python
 # store token
-save_token_to_database(client.config.oauth_2_credentials.o_auth_token)
+save_token_to_database(client.config.thirdpartytoken_credentials.o_auth_token)
 ```
 
 ### Creating a client from a stored token
@@ -140,7 +140,7 @@ To authorize a client using a stored access token, just set the access token in 
 
 ```python
 client = TeslafleetmanagementapiClient(
-    oauth_2_credentials=Oauth2Credentials(
+    thirdpartytoken_credentials=ThirdpartytokenCredentials(
         o_auth_token=load_token_from_database()
     )
 )
@@ -152,18 +152,18 @@ client = TeslafleetmanagementapiClient(
 
 ```python
 from teslafleetmanagementapi.teslafleetmanagementapi_client import TeslafleetmanagementapiClient
-from teslafleetmanagementapi.http.auth.oauth_2 import Oauth2Credentials
-from teslafleetmanagementapi.models.o_auth_scope_oauth_2 import OAuthScopeOauth2
+from teslafleetmanagementapi.http.auth.thirdpartytoken import ThirdpartytokenCredentials
+from teslafleetmanagementapi.models.o_auth_scope_thirdpartytoken import OAuthScopeThirdpartytoken
 from teslafleetmanagementapi.exceptions.o_auth_provider_exception import OAuthProviderException
 
 client = TeslafleetmanagementapiClient(
-    oauth_2_credentials=Oauth2Credentials(
+    thirdpartytoken_credentials=ThirdpartytokenCredentials(
         o_auth_client_id='OAuthClientId',
         o_auth_client_secret='OAuthClientSecret',
         o_auth_redirect_uri='OAuthRedirectUri',
         o_auth_scopes=[
-            OAuthScopeOauth2.OPENID,
-            OAuthScopeOauth2.OFFLINE_ACCESS
+            OAuthScopeThirdpartytoken.OPENID,
+            OAuthScopeThirdpartytoken.OFFLINE_ACCESS
         ]
     )
 )
@@ -181,8 +181,8 @@ def load_token_from_database():
 previous_token = load_token_from_database()
 if previous_token:
     # restore previous access token
-    oauth_2_credentials = client.config.oauth_2_credentials.clone_with(o_auth_token=previous_token)
-    config = client.config.clone_with(oauth_2_credentials=oauth_2_credentials)
+    thirdpartytoken_credentials = client.config.thirdpartytoken_credentials.clone_with(o_auth_token=previous_token)
+    config = client.config.clone_with(thirdpartytoken_credentials=thirdpartytoken_credentials)
     client = TeslafleetmanagementapiClient(config=config)
 else:
     # redirect user to a page that handles authorization

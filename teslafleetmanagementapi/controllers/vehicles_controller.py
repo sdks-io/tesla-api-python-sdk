@@ -85,7 +85,7 @@ class VehiclesController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -122,7 +122,7 @@ class VehiclesController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -160,7 +160,7 @@ class VehiclesController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -198,7 +198,7 @@ class VehiclesController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -235,7 +235,7 @@ class VehiclesController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -272,7 +272,7 @@ class VehiclesController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -309,7 +309,7 @@ class VehiclesController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -345,7 +345,7 @@ class VehiclesController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -373,7 +373,7 @@ class VehiclesController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -410,7 +410,7 @@ class VehiclesController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -447,7 +447,7 @@ class VehiclesController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -484,7 +484,7 @@ class VehiclesController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -520,7 +520,7 @@ class VehiclesController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -563,7 +563,7 @@ class VehiclesController(BaseController):
                 .value(body)
                 .is_required(True))
             .body_serializer(APIHelper.json_serialize)
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .is_api_response(True),
@@ -598,7 +598,7 @@ class VehiclesController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -636,7 +636,7 @@ class VehiclesController(BaseController):
                 .key("accept")
                 .value("application/json"))
             .body_serializer(APIHelper.json_serialize)
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -675,7 +675,7 @@ class VehiclesController(BaseController):
                 .key("accept")
                 .value("application/json"))
             .body_serializer(APIHelper.json_serialize)
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -713,7 +713,7 @@ class VehiclesController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -750,7 +750,7 @@ class VehiclesController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -790,7 +790,7 @@ class VehiclesController(BaseController):
                 .key("accept")
                 .value("application/json"))
             .body_serializer(APIHelper.json_serialize)
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -827,7 +827,7 @@ class VehiclesController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)

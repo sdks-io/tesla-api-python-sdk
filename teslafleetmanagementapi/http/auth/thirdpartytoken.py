@@ -29,7 +29,7 @@ from teslafleetmanagementapi.models.o_auth_token import (
 )
 
 
-class Oauth2(HeaderAuth):
+class Thirdpartytoken(HeaderAuth):
     """
     An authentication handler that applies `AuthorizationCodeAuth` to
     outgoing requests. It constructs the required credential values and integrates
@@ -39,7 +39,7 @@ class Oauth2(HeaderAuth):
     @property
     def error_message(self):
         """Return reason about the authentication failure."""
-        return "Oauth2: OAuthToken is undefined or expired."
+        return "Thirdpartytoken: OAuthToken is undefined or expired."
 
     def __init__(self, auth_credentials_model, config):
         """
@@ -146,7 +146,7 @@ class Oauth2(HeaderAuth):
             OAuthToken: The OAuth token.
 
         """
-        token = self._o_auth_api.request_token_oauth_2(
+        token = self._o_auth_api.request_token_thirdpartytoken(
             self.build_basic_auth_header(),
             auth_code,
             self._o_auth_redirect_uri,
@@ -191,7 +191,7 @@ class Oauth2(HeaderAuth):
             OAuthToken: The refreshed OAuth token.
 
         """
-        token = self._o_auth_api.refresh_token_oauth_2(
+        token = self._o_auth_api.refresh_token_thirdpartytoken(
             self.build_basic_auth_header(),
             self._o_auth_token.refresh_token,
             " ".join(self._o_auth_scopes) if self._o_auth_scopes else None,
@@ -206,7 +206,7 @@ class Oauth2(HeaderAuth):
         return token
 
 
-class Oauth2Credentials:
+class ThirdpartytokenCredentials:
     """
     A model for authentication credentials. Provides simple validation,
     cloning support, and optional construction from environment variables.
@@ -290,7 +290,7 @@ class Oauth2Credentials:
             o_auth_scopes: The o_auth_scopes property value to set.
 
         """
-        return Oauth2Credentials(
+        return ThirdpartytokenCredentials(
             o_auth_client_id or self.o_auth_client_id,
             o_auth_client_secret or self.o_auth_client_secret,
             o_auth_redirect_uri or self.o_auth_redirect_uri,
@@ -307,19 +307,19 @@ class Oauth2Credentials:
 
         """
         o_auth_client_id = os.getenv(
-            "OAUTH_2_O_AUTH_CLIENT_ID",
+            "THIRDPARTYTOKEN_O_AUTH_CLIENT_ID",
             None,
         )
         o_auth_client_secret = os.getenv(
-            "OAUTH_2_O_AUTH_CLIENT_SECRET",
+            "THIRDPARTYTOKEN_O_AUTH_CLIENT_SECRET",
             None,
         )
         o_auth_redirect_uri = os.getenv(
-            "OAUTH_2_O_AUTH_REDIRECT_URI",
+            "THIRDPARTYTOKEN_O_AUTH_REDIRECT_URI",
             None,
         )
         o_auth_scopes = os.getenv(
-            "OAUTH_2_O_AUTH_SCOPES",
+            "THIRDPARTYTOKEN_O_AUTH_SCOPES",
             None,
         )
 

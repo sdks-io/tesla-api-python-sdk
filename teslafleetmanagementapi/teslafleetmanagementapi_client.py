@@ -42,8 +42,8 @@ from teslafleetmanagementapi.controllers.vehicles_controller import (
 from teslafleetmanagementapi.http.auth.bearer_auth import (
     BearerAuth,
 )
-from teslafleetmanagementapi.http.auth.oauth_2 import (
-    Oauth2,
+from teslafleetmanagementapi.http.auth.thirdpartytoken import (
+    Thirdpartytoken,
 )
 
 
@@ -86,16 +86,16 @@ class TeslafleetmanagementapiClient(object):
         return OAuthAuthorizationController(self.global_configuration)
 
     @property
-    def oauth_2(self):
-        """Provide access to the Oauth2 auth manager."""
-        return self.auth_managers["oauth2"]
+    def thirdpartytoken(self):
+        """Provide access to the Thirdpartytoken auth manager."""
+        return self.auth_managers["thirdpartytoken"]
 
     def __init__(self, http_client_instance=None,
                  override_http_client_configuration=False, http_call_back=None,
                  timeout=60, max_retries=0, backoff_factor=2,
                  retry_statuses=None, retry_methods=None, proxy_settings=None,
                  logging_configuration=None, environment=Environment.PRODUCTION,
-                 bearer_auth_credentials=None, oauth_2_credentials=None,
+                 bearer_auth_credentials=None, thirdpartytoken_credentials=None,
                  config=None):
         """Initialize a new instance of TeslafleetmanagementapiClient."""
         self.config = config or Configuration(
@@ -108,7 +108,7 @@ class TeslafleetmanagementapiClient(object):
             logging_configuration=logging_configuration,
             environment=environment,
             bearer_auth_credentials=bearer_auth_credentials,
-            oauth_2_credentials=oauth_2_credentials)
+            thirdpartytoken_credentials=thirdpartytoken_credentials)
 
         self.global_configuration = GlobalConfiguration(self.config)\
             .global_errors(BaseController.global_errors())\
@@ -118,8 +118,9 @@ class TeslafleetmanagementapiClient(object):
 
         self.auth_managers = {
             "bearerAuth": BearerAuth(self.config.bearer_auth_credentials),
-            "oauth2": Oauth2(self.config.oauth_2_credentials,
-                             self.global_configuration),
+            "thirdpartytoken": Thirdpartytoken(
+                self.config.thirdpartytoken_credentials,
+                self.global_configuration),
         }
         self.global_configuration =\
             self.global_configuration.auth_managers(self.auth_managers)

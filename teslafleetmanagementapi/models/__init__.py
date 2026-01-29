@@ -51,7 +51,7 @@ __all__ = [
     "me_response",
     "mobile_enabled",
     "o_auth_provider_error",
-    "o_auth_scope_oauth_2",
+    "o_auth_scope_thirdpartytoken",
     "o_auth_token",
     "off_grid_vehicle_charging_reserve_request",
     "operation_request",

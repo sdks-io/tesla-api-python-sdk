@@ -2,5 +2,5 @@
 # ruff: noqa: RUF022 | `__all__` is not sorted
 __all__ = [
     "bearer_auth",
-    "oauth_2",
+    "thirdpartytoken",
 ]

@@ -17,7 +17,7 @@ The following parameters are configurable for the API Client:
 | proxy_settings | [`ProxySettings`](../doc/proxy-settings.md) | Optional proxy configuration to route HTTP requests through a proxy server. |
 | logging_configuration | [`LoggingConfiguration`](../doc/logging-configuration.md) | The SDK logging configuration for API calls |
 | bearer_auth_credentials | [`BearerAuthCredentials`](auth/oauth-2-bearer-token.md) | The credential object for OAuth 2 Bearer token |
-| oauth_2_credentials | [`Oauth2Credentials`](auth/oauth-2-authorization-code-grant.md) | The credential object for OAuth 2 Authorization Code Grant |
+| thirdpartytoken_credentials | [`ThirdpartytokenCredentials`](auth/oauth-2-authorization-code-grant.md) | The credential object for OAuth 2 Authorization Code Grant |
 
 The API client can be initialized as follows:
 
@@ -28,24 +28,24 @@ import logging
 
 from teslafleetmanagementapi.configuration import Environment
 from teslafleetmanagementapi.http.auth.bearer_auth import BearerAuthCredentials
-from teslafleetmanagementapi.http.auth.oauth_2 import Oauth2Credentials
+from teslafleetmanagementapi.http.auth.thirdpartytoken import ThirdpartytokenCredentials
 from teslafleetmanagementapi.logging.configuration.api_logging_configuration import LoggingConfiguration
 from teslafleetmanagementapi.logging.configuration.api_logging_configuration import RequestLoggingConfiguration
 from teslafleetmanagementapi.logging.configuration.api_logging_configuration import ResponseLoggingConfiguration
-from teslafleetmanagementapi.models.o_auth_scope_oauth_2 import OAuthScopeOauth2
+from teslafleetmanagementapi.models.o_auth_scope_thirdpartytoken import OAuthScopeThirdpartytoken
 from teslafleetmanagementapi.teslafleetmanagementapi_client import TeslafleetmanagementapiClient
 
 client = TeslafleetmanagementapiClient(
     bearer_auth_credentials=BearerAuthCredentials(
         access_token='AccessToken'
     ),
-    oauth_2_credentials=Oauth2Credentials(
+    thirdpartytoken_credentials=ThirdpartytokenCredentials(
         o_auth_client_id='OAuthClientId',
         o_auth_client_secret='OAuthClientSecret',
         o_auth_redirect_uri='OAuthRedirectUri',
         o_auth_scopes=[
-            OAuthScopeOauth2.OPENID,
-            OAuthScopeOauth2.OFFLINE_ACCESS
+            OAuthScopeThirdpartytoken.OPENID,
+            OAuthScopeThirdpartytoken.OFFLINE_ACCESS
         ]
     ),
     environment=Environment.PRODUCTION,

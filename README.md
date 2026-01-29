@@ -11,15 +11,15 @@ The package is compatible with Python versions `3.7+`.
 Install the package from PyPi using the following pip command:
 
 ```bash
-pip install tesla-api-sdk==1.0.1
+pip install tesla-api-sdk==1.0.2
 ```
 
 You can also view the package at:
-https://pypi.python.org/pypi/tesla-api-sdk/1.0.1
+https://pypi.python.org/pypi/tesla-api-sdk/1.0.2
 
 ## Initialize the API Client
 
-**_Note:_** Documentation for the client can be found [here.](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/client.md)
+**_Note:_** Documentation for the client can be found [here.](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/client.md)
 
 The following parameters are configurable for the API Client:
 
@@ -34,10 +34,10 @@ The following parameters are configurable for the API Client:
 | backoff_factor | `float` | A backoff factor to apply between attempts after the second try. <br> **Default: 2** |
 | retry_statuses | `Array of int` | The http statuses on which retry is to be done. <br> **Default: [408, 413, 429, 500, 502, 503, 504, 521, 522, 524]** |
 | retry_methods | `Array of string` | The http methods on which retry is to be done. <br> **Default: ["GET", "PUT"]** |
-| proxy_settings | [`ProxySettings`](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/proxy-settings.md) | Optional proxy configuration to route HTTP requests through a proxy server. |
-| logging_configuration | [`LoggingConfiguration`](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/logging-configuration.md) | The SDK logging configuration for API calls |
-| bearer_auth_credentials | [`BearerAuthCredentials`](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/auth/oauth-2-bearer-token.md) | The credential object for OAuth 2 Bearer token |
-| oauth_2_credentials | [`Oauth2Credentials`](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/auth/oauth-2-authorization-code-grant.md) | The credential object for OAuth 2 Authorization Code Grant |
+| proxy_settings | [`ProxySettings`](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/proxy-settings.md) | Optional proxy configuration to route HTTP requests through a proxy server. |
+| logging_configuration | [`LoggingConfiguration`](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/logging-configuration.md) | The SDK logging configuration for API calls |
+| bearer_auth_credentials | [`BearerAuthCredentials`](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/auth/oauth-2-bearer-token.md) | The credential object for OAuth 2 Bearer token |
+| thirdpartytoken_credentials | [`ThirdpartytokenCredentials`](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/auth/oauth-2-authorization-code-grant.md) | The credential object for OAuth 2 Authorization Code Grant |
 
 The API client can be initialized as follows:
 
@@ -48,24 +48,24 @@ import logging
 
 from teslafleetmanagementapi.configuration import Environment
 from teslafleetmanagementapi.http.auth.bearer_auth import BearerAuthCredentials
-from teslafleetmanagementapi.http.auth.oauth_2 import Oauth2Credentials
+from teslafleetmanagementapi.http.auth.thirdpartytoken import ThirdpartytokenCredentials
 from teslafleetmanagementapi.logging.configuration.api_logging_configuration import LoggingConfiguration
 from teslafleetmanagementapi.logging.configuration.api_logging_configuration import RequestLoggingConfiguration
 from teslafleetmanagementapi.logging.configuration.api_logging_configuration import ResponseLoggingConfiguration
-from teslafleetmanagementapi.models.o_auth_scope_oauth_2 import OAuthScopeOauth2
+from teslafleetmanagementapi.models.o_auth_scope_thirdpartytoken import OAuthScopeThirdpartytoken
 from teslafleetmanagementapi.teslafleetmanagementapi_client import TeslafleetmanagementapiClient
 
 client = TeslafleetmanagementapiClient(
     bearer_auth_credentials=BearerAuthCredentials(
         access_token='AccessToken'
     ),
-    oauth_2_credentials=Oauth2Credentials(
+    thirdpartytoken_credentials=ThirdpartytokenCredentials(
         o_auth_client_id='OAuthClientId',
         o_auth_client_secret='OAuthClientSecret',
         o_auth_redirect_uri='OAuthRedirectUri',
         o_auth_scopes=[
-            OAuthScopeOauth2.OPENID,
-            OAuthScopeOauth2.OFFLINE_ACCESS
+            OAuthScopeThirdpartytoken.OPENID,
+            OAuthScopeThirdpartytoken.OFFLINE_ACCESS
         ]
     ),
     environment=Environment.PRODUCTION,
@@ -90,45 +90,45 @@ from teslafleetmanagementapi.teslafleetmanagementapi_client import Teslafleetman
 client = TeslafleetmanagementapiClient.from_environment(dotenv_path='/path/to/.env')
 ```
 
-See the [Environment-Based Client Initialization](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/environment-based-client-initialization.md) section for details.
+See the [Environment-Based Client Initialization](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/environment-based-client-initialization.md) section for details.
 
 ## Authorization
 
 This API uses the following authentication schemes.
 
-* [`bearerAuth (OAuth 2 Bearer token)`](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/auth/oauth-2-bearer-token.md)
-* [`oauth2 (OAuth 2 Authorization Code Grant)`](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/auth/oauth-2-authorization-code-grant.md)
+* [`bearerAuth (OAuth 2 Bearer token)`](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/auth/oauth-2-bearer-token.md)
+* [`thirdpartytoken (OAuth 2 Authorization Code Grant)`](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/auth/oauth-2-authorization-code-grant.md)
 
 ## List of APIs
 
-* [Vehicle Commands](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/controllers/vehicle-commands.md)
-* [Charging](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/controllers/charging.md)
-* [Energy](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/controllers/energy.md)
-* [Partner](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/controllers/partner.md)
-* [User](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/controllers/user.md)
-* [Vehicles](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/controllers/vehicles.md)
+* [Vehicle Commands](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/controllers/vehicle-commands.md)
+* [Charging](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/controllers/charging.md)
+* [Energy](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/controllers/energy.md)
+* [Partner](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/controllers/partner.md)
+* [User](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/controllers/user.md)
+* [Vehicles](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/controllers/vehicles.md)
 
 ## SDK Infrastructure
 
 ### Configuration
 
-* [ProxySettings](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/proxy-settings.md)
-* [Environment-Based Client Initialization](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/environment-based-client-initialization.md)
-* [AbstractLogger](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/abstract-logger.md)
-* [LoggingConfiguration](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/logging-configuration.md)
-* [RequestLoggingConfiguration](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/request-logging-configuration.md)
-* [ResponseLoggingConfiguration](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/response-logging-configuration.md)
+* [ProxySettings](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/proxy-settings.md)
+* [Environment-Based Client Initialization](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/environment-based-client-initialization.md)
+* [AbstractLogger](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/abstract-logger.md)
+* [LoggingConfiguration](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/logging-configuration.md)
+* [RequestLoggingConfiguration](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/request-logging-configuration.md)
+* [ResponseLoggingConfiguration](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/response-logging-configuration.md)
 
 ### HTTP
 
-* [HttpResponse](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/http-response.md)
-* [HttpRequest](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/http-request.md)
+* [HttpResponse](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/http-response.md)
+* [HttpRequest](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/http-request.md)
 
 ### Utilities
 
-* [ApiResponse](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/api-response.md)
-* [ApiHelper](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/api-helper.md)
-* [HttpDateTime](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/http-date-time.md)
-* [RFC3339DateTime](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/rfc3339-date-time.md)
-* [UnixDateTime](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.1/doc/unix-date-time.md)
+* [ApiResponse](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/api-response.md)
+* [ApiHelper](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/api-helper.md)
+* [HttpDateTime](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/http-date-time.md)
+* [RFC3339DateTime](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/rfc3339-date-time.md)
+* [UnixDateTime](https://www.github.com/sdks-io/tesla-api-python-sdk/tree/1.0.2/doc/unix-date-time.md)
 

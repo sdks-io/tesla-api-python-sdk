@@ -67,7 +67,7 @@ class UserController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -95,7 +95,7 @@ class UserController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -123,7 +123,7 @@ class UserController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)
@@ -152,7 +152,7 @@ class UserController(BaseController):
             .header_param(Parameter()
                 .key("accept")
                 .value("application/json"))
-            .auth(And(Single("bearerAuth"), Single("oauth2"))),
+            .auth(And(Single("bearerAuth"), Single("thirdpartytoken"))),
         ).response(
             ResponseHandler()
             .deserializer(APIHelper.json_deserialize)

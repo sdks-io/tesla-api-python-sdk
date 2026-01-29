@@ -107,16 +107,16 @@ class Configuration(HttpClientConfiguration):
         return self._bearer_auth_credentials
 
     @property
-    def oauth_2_credentials(self):
-        """Return current oauth_2_credentials."""
-        return self._oauth_2_credentials
+    def thirdpartytoken_credentials(self):
+        """Return current thirdpartytoken_credentials."""
+        return self._thirdpartytoken_credentials
 
     def __init__(self, http_client_instance=None,
                  override_http_client_configuration=False, http_call_back=None,
                  timeout=60, max_retries=0, backoff_factor=2, retry_statuses=None,
                  retry_methods=None, proxy_settings=None, logging_configuration=None,
                  environment=Environment.PRODUCTION, bearer_auth_credentials=None,
-                 oauth_2_credentials=None):
+                 thirdpartytoken_credentials=None):
         """Initialize Configuration object."""
         if retry_methods is None:
             retry_methods = ["GET", "PUT"]
@@ -142,7 +142,7 @@ class Configuration(HttpClientConfiguration):
         self._bearer_auth_credentials = bearer_auth_credentials
 
         # The object holding OAuth 2 Authorization Code Grant credentials
-        self._oauth_2_credentials = oauth_2_credentials
+        self._thirdpartytoken_credentials = thirdpartytoken_credentials
 
         # The Http Client to use for making requests.
         self.set_http_client(self.create_http_client())
@@ -152,7 +152,7 @@ class Configuration(HttpClientConfiguration):
                    timeout=None, max_retries=None, backoff_factor=None,
                    retry_statuses=None, retry_methods=None, proxy_settings=None,
                    logging_configuration=None, environment=None,
-                   bearer_auth_credentials=None, oauth_2_credentials=None):
+                   bearer_auth_credentials=None, thirdpartytoken_credentials=None):
         """Clone configuration with overrides."""
         http_client_instance = http_client_instance or self.http_client_instance
         override_http_client_configuration =\
@@ -170,7 +170,9 @@ class Configuration(HttpClientConfiguration):
         bearer_auth_credentials =\
             (bearer_auth_credentials
             or self.bearer_auth_credentials)
-        oauth_2_credentials = oauth_2_credentials or self.oauth_2_credentials
+        thirdpartytoken_credentials =\
+            (thirdpartytoken_credentials
+            or self.thirdpartytoken_credentials)
         return Configuration(
             http_client_instance=http_client_instance,
             override_http_client_configuration=override_http_client_configuration,
@@ -179,7 +181,7 @@ class Configuration(HttpClientConfiguration):
             retry_methods=retry_methods, proxy_settings=proxy_settings,
             logging_configuration=logging_configuration, environment=environment,
             bearer_auth_credentials=bearer_auth_credentials,
-            oauth_2_credentials=oauth_2_credentials,
+            thirdpartytoken_credentials=thirdpartytoken_credentials,
         )
 
     def create_http_client(self):
@@ -248,8 +250,8 @@ class Configuration(HttpClientConfiguration):
         from teslafleetmanagementapi.http.auth.bearer_auth import (
             BearerAuthCredentials,
         )
-        from teslafleetmanagementapi.http.auth.oauth_2 import (
-            Oauth2Credentials,
+        from teslafleetmanagementapi.http.auth.thirdpartytoken import (
+            ThirdpartytokenCredentials,
         )
 
         # Preparing default configuration
@@ -264,7 +266,7 @@ class Configuration(HttpClientConfiguration):
             proxy_settings=ProxySettings.from_environment(),
             logging_configuration=LoggingConfiguration.from_environment(),
             bearer_auth_credentials=BearerAuthCredentials.from_environment(),
-            oauth_2_credentials=Oauth2Credentials.from_environment(),
+            thirdpartytoken_credentials=ThirdpartytokenCredentials.from_environment(),
         )
 
         return default_config.clone_with(**overrides)

@@ -30,7 +30,7 @@ class BaseController(object):
     @staticmethod
     def user_agent():
         """Return UserAgent value."""
-        return "Python SDK, Version: 1.0.2, on OS {os-info}"
+        return "Python SDK, Version: 1.0.3, on OS {os-info}"
 
     @staticmethod
     def user_agent_parameters():
